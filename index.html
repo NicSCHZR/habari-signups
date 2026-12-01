@@ -216,7 +216,6 @@ footer p { margin: 0; padding-block: 20px; font-size: 13px; color: var(--soft); 
     </div>
     <div class="presets" role="group" aria-label="Quick date ranges">
       <button type="button" data-preset="all" aria-pressed="false">All time</button>
-      <button type="button" data-preset="campaign" aria-pressed="false">Summer campaign</button>
       <button type="button" data-preset="30" aria-pressed="false">Last 30 days</button>
       <button type="button" data-preset="7" aria-pressed="false">Last 7 days</button>
     </div>
@@ -528,7 +527,6 @@ footer p { margin: 0; padding-block: 20px; font-size: 13px; color: var(--soft); 
     var min = data.first_day;
     var max = data.last_day;
     if (name === "all") return [min, max];
-    if (name === "campaign") return [data.campaign_start > max ? max : data.campaign_start, max];
     var from = addDays(max, -(Number(name) - 1));
     return [from < min ? min : from, max];
   }
