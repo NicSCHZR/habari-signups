@@ -1,6 +1,8 @@
 {
-  "updated": "2026-12-01T15:59:58+02:00",
+  "updated": "2026-12-01T16:30:09+02:00",
   "campaign_start": "2026-11-19",
+  "first_day": "2026-08-26",
+  "last_day": "2026-12-01",
   "summary": {
     "since": 0,
     "verified_since": 0,
@@ -10,6 +12,7 @@
   },
   "titles": [
     {
+      "key": "O09R4JEE",
       "title": "SA Rugby Mag",
       "code": "O09R4JEE",
       "since": 0,
@@ -18,6 +21,7 @@
       "last": null
     },
     {
+      "key": "H42ASPYG",
       "title": "Compleat Golfer",
       "code": "H42ASPYG",
       "since": 0,
@@ -26,6 +30,7 @@
       "last": null
     },
     {
+      "key": "HIB5B6DY",
       "title": "CarMag and Leisure Wheels",
       "code": "HIB5B6DY",
       "since": 0,
@@ -34,6 +39,7 @@
       "last": null
     },
     {
+      "key": "00U2DERA",
       "title": "Bona",
       "code": "00U2DERA",
       "since": 0,
@@ -42,6 +48,7 @@
       "last": null
     },
     {
+      "key": "F7XE71PV",
       "title": "Getaway",
       "code": "F7XE71PV",
       "since": 0,
@@ -50,6 +57,7 @@
       "last": null
     },
     {
+      "key": "FEOIALMS",
       "title": "JSE Magazine",
       "code": "FEOIALMS",
       "since": 0,
@@ -58,6 +66,7 @@
       "last": null
     },
     {
+      "key": "76NF0E79",
       "title": "Garden & Home",
       "code": "76NF0E79",
       "since": 0,
@@ -66,6 +75,7 @@
       "last": null
     },
     {
+      "key": "P1WO38QE",
       "title": "Main Habari code",
       "code": "P1WO38QE",
       "since": 0,
@@ -74,58 +84,162 @@
       "last": "2026-10-04"
     }
   ],
-  "by_day": [
+  "daily": [
     {
-      "day": "2026-11-19",
-      "signups": 0
+      "day": "2026-08-26",
+      "key": "P1WO38QE",
+      "signups": 2,
+      "verified": 0
     },
     {
-      "day": "2026-11-20",
-      "signups": 0
+      "day": "2026-08-28",
+      "key": "P1WO38QE",
+      "signups": 2,
+      "verified": 1
     },
     {
-      "day": "2026-11-21",
-      "signups": 0
+      "day": "2026-08-31",
+      "key": "P1WO38QE",
+      "signups": 2,
+      "verified": 0
     },
     {
-      "day": "2026-11-22",
-      "signups": 0
+      "day": "2026-09-01",
+      "key": "P1WO38QE",
+      "signups": 7,
+      "verified": 1
     },
     {
-      "day": "2026-11-23",
-      "signups": 0
+      "day": "2026-09-02",
+      "key": "P1WO38QE",
+      "signups": 1,
+      "verified": 0
     },
     {
-      "day": "2026-11-24",
-      "signups": 0
+      "day": "2026-09-04",
+      "key": "P1WO38QE",
+      "signups": 1,
+      "verified": 0
     },
     {
-      "day": "2026-11-25",
-      "signups": 0
+      "day": "2026-09-05",
+      "key": "P1WO38QE",
+      "signups": 1,
+      "verified": 0
     },
     {
-      "day": "2026-11-26",
-      "signups": 0
+      "day": "2026-09-06",
+      "key": "P1WO38QE",
+      "signups": 1,
+      "verified": 0
     },
     {
-      "day": "2026-11-27",
-      "signups": 0
+      "day": "2026-09-07",
+      "key": "P1WO38QE",
+      "signups": 4,
+      "verified": 2
     },
     {
-      "day": "2026-11-28",
-      "signups": 0
+      "day": "2026-09-08",
+      "key": "P1WO38QE",
+      "signups": 2,
+      "verified": 1
     },
     {
-      "day": "2026-11-29",
-      "signups": 0
+      "day": "2026-09-10",
+      "key": "P1WO38QE",
+      "signups": 1,
+      "verified": 0
     },
     {
-      "day": "2026-11-30",
-      "signups": 0
+      "day": "2026-09-11",
+      "key": "P1WO38QE",
+      "signups": 2,
+      "verified": 0
     },
     {
-      "day": "2026-12-01",
-      "signups": 0
+      "day": "2026-09-12",
+      "key": "P1WO38QE",
+      "signups": 2,
+      "verified": 0
+    },
+    {
+      "day": "2026-09-14",
+      "key": "P1WO38QE",
+      "signups": 3,
+      "verified": 1
+    },
+    {
+      "day": "2026-09-19",
+      "key": "P1WO38QE",
+      "signups": 1,
+      "verified": 0
+    },
+    {
+      "day": "2026-09-20",
+      "key": "P1WO38QE",
+      "signups": 1,
+      "verified": 0
+    },
+    {
+      "day": "2026-09-21",
+      "key": "P1WO38QE",
+      "signups": 2,
+      "verified": 1
+    },
+    {
+      "day": "2026-09-22",
+      "key": "P1WO38QE",
+      "signups": 1,
+      "verified": 0
+    },
+    {
+      "day": "2026-09-23",
+      "key": "P1WO38QE",
+      "signups": 1,
+      "verified": 0
+    },
+    {
+      "day": "2026-09-24",
+      "key": "P1WO38QE",
+      "signups": 1,
+      "verified": 1
+    },
+    {
+      "day": "2026-09-25",
+      "key": "P1WO38QE",
+      "signups": 2,
+      "verified": 0
+    },
+    {
+      "day": "2026-09-26",
+      "key": "P1WO38QE",
+      "signups": 1,
+      "verified": 0
+    },
+    {
+      "day": "2026-09-28",
+      "key": "P1WO38QE",
+      "signups": 1,
+      "verified": 0
+    },
+    {
+      "day": "2026-09-30",
+      "key": "P1WO38QE",
+      "signups": 1,
+      "verified": 0
+    },
+    {
+      "day": "2026-10-01",
+      "key": "P1WO38QE",
+      "signups": 1,
+      "verified": 0
+    },
+    {
+      "day": "2026-10-04",
+      "key": "P1WO38QE",
+      "signups": 2,
+      "verified": 0
     }
   ]
 }

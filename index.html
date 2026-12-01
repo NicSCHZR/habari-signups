@@ -18,9 +18,12 @@
   --line: rgb(20 33 42 / .1);
   --line-strong: rgb(20 33 42 / .2);
   --soft: rgb(20 33 42 / .68);
+  --teal-soft: oklch(0.86 0.05 200);
+  --teal-wash: oklch(0.95 0.022 200);
   color-scheme: light;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -30,6 +33,7 @@ body {
   font-size: 16px;
   line-height: 1.5;
 }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 .wrap { max-width: 1040px; margin-inline: auto; padding-inline: 20px; }
 .top { background: var(--mist); }
 .top-in {
@@ -43,7 +47,7 @@ body {
 }
 .mark { font-weight: 600; color: var(--deep); }
 .stamp { color: var(--soft); }
-.intro { padding-block: 48px 32px; }
+.intro { padding-block: 48px 28px; }
 h1 {
   margin: 0;
   font-size: clamp(28px, 4.6vw, 40px);
@@ -53,11 +57,40 @@ h1 {
   text-wrap: balance;
 }
 .lede { margin: 12px 0 0; max-width: 62ch; color: var(--soft); }
+.fail { margin: 16px 0 0; font-weight: 500; }
+.range { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; }
+.field { display: grid; gap: 4px; }
+.field label { font-size: 14px; color: var(--soft); }
+.field input {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 7px 10px;
+  min-height: 40px;
+}
+.presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.presets button {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 7px 12px;
+  min-height: 40px;
+  cursor: pointer;
+}
+.presets button:hover { background: var(--mist); }
+.presets button[aria-pressed="true"] { background: var(--deep); color: var(--paper); border-color: transparent; }
+.range-note { margin: 12px 0 0; font-size: 14px; color: var(--soft); }
 .figs {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px 32px;
-  margin: 0;
+  margin: 24px 0 0;
   padding-block: 24px;
   border-block: 1px solid var(--line-strong);
 }
@@ -70,9 +103,43 @@ h1 {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
-section { padding-block: 40px 0; }
-h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.3; font-weight: 600; }
-.note { margin: 12px 0 0; max-width: 70ch; font-size: 14px; color: var(--soft); }
+section { padding-block: 40px 0; min-width: 0; }
+h2 { margin: 0 0 12px; font-size: 20px; line-height: 1.3; font-weight: 600; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+.chart { position: relative; min-height: 220px; }
+.chart svg { display: block; max-width: 100%; }
+.chart text { font-family: inherit; font-size: 12px; fill: var(--soft); }
+.chart .val { fill: var(--ink); font-weight: 500; }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .base { stroke: var(--line-strong); stroke-width: 1; }
+.chart .bar { fill: var(--teal); }
+.chart .area { fill: var(--teal-wash); }
+.chart .curve { fill: none; stroke: var(--teal); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .dot { fill: var(--teal); }
+.tip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 13px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgb(20 33 42 / .12);
+}
+.split-bar { display: flex; height: 16px; border-radius: 8px; overflow: hidden; background: var(--mist); }
+.seg-ver { background: var(--deep); }
+.seg-not { background: var(--teal-soft); }
+.legend { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; font-variant-numeric: tabular-nums; }
+.legend li { display: flex; align-items: baseline; gap: 10px; }
+.legend .key { flex: none; width: 12px; height: 12px; border-radius: 3px; align-self: center; }
+.legend b { font-weight: 600; }
+.legend .share { color: var(--soft); }
+.bars { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 10px; font-variant-numeric: tabular-nums; }
+.bar-row { display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 1fr) 4ch; align-items: center; gap: 12px; }
+.bar-track { height: 12px; border-radius: 6px; background: var(--mist); overflow: hidden; }
+.bar-fill { display: block; height: 100%; border-radius: 6px; background: var(--teal); }
+.bar-val { text-align: right; font-weight: 500; }
 .titles { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .titles th {
   padding: 10px 16px 10px 0;
@@ -88,16 +155,16 @@ h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.3; font-weight: 600; }
 .titles .t-name { font-weight: 500; }
 .titles .t-code { font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; font-size: 14px; color: var(--soft); }
 .titles .none { color: var(--soft); }
-.chart { min-height: 200px; }
-.chart svg { display: block; max-width: 100%; }
-.chart text { font-family: inherit; font-size: 12px; fill: rgb(20 33 42 / .68); }
-.chart .val { fill: #14212A; font-weight: 500; }
-.fail { margin: 16px 0 0; font-weight: 500; }
 footer { margin-top: 56px; background: var(--mist); }
 footer p { margin: 0; padding-block: 20px; font-size: 13px; color: var(--soft); }
 @media (max-width: 760px) {
   .intro { padding-block: 32px 24px; }
   .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .field { flex: 1 1 140px; }
+  .field input { width: 100%; }
+  .bar-row { grid-template-columns: minmax(0, 1fr) 4ch; gap: 4px 12px; }
+  .bar-name { grid-column: 1 / -1; }
   .titles thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .titles, .titles tbody { display: block; }
   .titles tr {
@@ -133,39 +200,75 @@ footer p { margin: 0; padding-block: 20px; font-size: 13px; color: var(--soft); 
 <main class="wrap">
   <div class="intro">
     <h1>Habari campaign sign-ups</h1>
-    <p class="lede">Sign-ups from each Habari title link, counted in Zeroa's customer system. The summer campaign figures start on 19 November 2026.</p>
+    <p class="lede">Sign-ups from each Habari title link, counted in Zeroa's customer system.</p>
     <p class="fail" id="fail" hidden>The figures did not load. Refresh the page to try again.</p>
     <noscript><p class="fail">Turn on JavaScript to see the figures.</p></noscript>
   </div>
 
+  <div class="range" role="group" aria-label="Dates">
+    <div class="field">
+      <label for="from">From</label>
+      <input type="date" id="from">
+    </div>
+    <div class="field">
+      <label for="to">To</label>
+      <input type="date" id="to">
+    </div>
+    <div class="presets" role="group" aria-label="Quick date ranges">
+      <button type="button" data-preset="all" aria-pressed="false">All time</button>
+      <button type="button" data-preset="campaign" aria-pressed="false">Summer campaign</button>
+      <button type="button" data-preset="30" aria-pressed="false">Last 30 days</button>
+      <button type="button" data-preset="7" aria-pressed="false">Last 7 days</button>
+    </div>
+  </div>
+  <p class="range-note" id="range-note" aria-live="polite"></p>
+
   <dl class="figs" aria-label="Headline figures">
-    <div class="fig"><dt>Sign-ups since 19 Nov 2026</dt><dd id="f-since">–</dd></div>
-    <div class="fig"><dt>Verified since 19 Nov 2026</dt><dd id="f-verified">–</dd></div>
+    <div class="fig"><dt>Sign-ups in these dates</dt><dd id="f-range">–</dd></div>
+    <div class="fig"><dt>Verified in these dates</dt><dd id="f-verified">–</dd></div>
     <div class="fig"><dt>All Habari sign-ups, all time</dt><dd id="f-all">–</dd></div>
     <div class="fig"><dt>Last Habari sign-up</dt><dd id="f-last">–</dd></div>
   </dl>
 
+  <section aria-labelledby="h-time">
+    <h2 id="h-time">Sign-ups per day</h2>
+    <div class="chart" id="c-time" role="img" aria-label="Sign-ups over time"></div>
+  </section>
+
+  <div class="pair">
+    <section aria-labelledby="h-total">
+      <h2 id="h-total">Running total</h2>
+      <div class="chart" id="c-total" role="img" aria-label="Running total of sign-ups"></div>
+    </section>
+
+    <section aria-labelledby="h-kyc">
+      <h2 id="h-kyc">Verified and not verified</h2>
+      <div class="split-bar" aria-hidden="true">
+        <span class="seg-ver" id="seg-ver"></span>
+        <span class="seg-not" id="seg-not"></span>
+      </div>
+      <ul class="legend">
+        <li><span class="key seg-ver"></span><b id="n-ver">–</b><span>Verified</span><span class="share" id="p-ver"></span></li>
+        <li><span class="key seg-not"></span><b id="n-not">–</b><span>Not verified</span><span class="share" id="p-not"></span></li>
+      </ul>
+    </section>
+  </div>
+
   <section aria-labelledby="h-title">
     <h2 id="h-title">By title</h2>
+    <ul class="bars" id="c-titles"></ul>
     <table class="titles">
       <thead>
         <tr>
           <th scope="col">Title</th>
           <th scope="col">Link code</th>
-          <th scope="col" class="num">All time</th>
-          <th scope="col" class="num">Verified, all time</th>
+          <th scope="col" class="num">Sign-ups</th>
+          <th scope="col" class="num">Verified</th>
           <th scope="col">Last sign-up</th>
         </tr>
       </thead>
       <tbody id="rows"></tbody>
     </table>
-    <p class="note">Each title link is https://www.zeroa.io/promotion?ref= followed by the link code.</p>
-  </section>
-
-  <section aria-labelledby="h-day">
-    <h2 id="h-day">Sign-ups per day since 19 November 2026</h2>
-    <div class="chart" id="chart" role="img" aria-label="Sign-ups per day"></div>
-    <p class="note">All Habari links and codes together.</p>
   </section>
 </main>
 
@@ -177,16 +280,34 @@ footer p { margin: 0; padding-block: 20px; font-size: 13px; color: var(--soft); 
 (function () {
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var NS = "http://www.w3.org/2000/svg";
-  var state = { days: [], width: 0 };
+  var DAY = 86400000;
+  var data = null;
+  var range = { from: "", to: "" };
+  var lastWidth = 0;
+  var fromEl = document.getElementById("from");
+  var toEl = document.getElementById("to");
+  var presetButtons = Array.prototype.slice.call(document.querySelectorAll(".presets button"));
 
-  function day(iso) {
-    if (!iso) return "None yet";
-    var p = iso.slice(0, 10).split("-");
+  function ms(d) {
+    var p = d.split("-");
+    return Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+
+  function iso(t) {
+    return new Date(t).toISOString().slice(0, 10);
+  }
+
+  function addDays(d, n) {
+    return iso(ms(d) + n * DAY);
+  }
+
+  function fullDay(d) {
+    var p = d.slice(0, 10).split("-");
     return Number(p[2]) + " " + MONTHS[Number(p[1]) - 1] + " " + p[0];
   }
 
-  function shortDay(iso) {
-    var p = iso.split("-");
+  function shortDay(d) {
+    var p = d.split("-");
     return Number(p[2]) + " " + MONTHS[Number(p[1]) - 1];
   }
 
@@ -194,96 +315,300 @@ footer p { margin: 0; padding-block: 20px; font-size: 13px; color: var(--soft); 
     return Number(n || 0).toLocaleString("en-ZA").replace(/ /g, " ");
   }
 
+  function share(part, whole) {
+    return whole ? Math.round((part / whole) * 100) + "%" : "";
+  }
+
   function put(id, text) {
     document.getElementById(id).textContent = text;
   }
 
-  function cell(tr, text, cls, label) {
-    var td = document.createElement("td");
-    td.textContent = text;
-    if (cls) td.className = cls;
-    if (label) td.setAttribute("data-label", label);
-    tr.appendChild(td);
-  }
-
   function el(name, attrs, text) {
-    var node = document.createElementNS(NS, name);
-    Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); });
-    if (text !== undefined) node.textContent = text;
-    return node;
+    var n = document.createElementNS(NS, name);
+    Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (text !== undefined) n.textContent = text;
+    return n;
   }
 
-  function drawChart() {
-    var box = document.getElementById("chart");
-    var days = state.days;
+  function node(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function niceTop(max) {
+    var tops = [4, 6, 8, 10, 20, 30, 40, 50, 60, 80, 100, 150, 200, 300, 400, 500, 800, 1000];
+    for (var i = 0; i < tops.length; i++) {
+      if (tops[i] >= max) return tops[i];
+    }
+    return Math.ceil(max / 1000) * 1000;
+  }
+
+  function frame(box, height) {
     var W = Math.max(280, box.clientWidth);
-    var H = 200;
-    var m = { t: 18, r: 4, b: 26, l: 26 };
-    var iw = W - m.l - m.r;
-    var ih = H - m.t - m.b;
-    var top = Math.max(4, Math.max.apply(null, days.map(function (d) { return d.signups; })));
-    if (top % 2) top += 1;
-    var step = iw / Math.max(1, days.length);
-    var bw = Math.max(2, step * 0.68);
-    var total = days.reduce(function (s, d) { return s + d.signups; }, 0);
-    var y = function (v) { return m.t + ih - (v / top) * ih; };
-    var svg = el("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, "aria-hidden": "true" });
-
-    [0, top / 2, top].forEach(function (t) {
-      svg.appendChild(el("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), stroke: t === 0 ? "rgb(20 33 42 / .2)" : "rgb(20 33 42 / .1)", "stroke-width": 1 }));
-      svg.appendChild(el("text", { x: m.l - 8, y: y(t) + 4, "text-anchor": "end" }, String(t)));
-    });
-
-    var every = Math.max(1, Math.ceil(days.length / Math.max(1, Math.floor(iw / 58))));
-    days.forEach(function (d, i) {
-      var cx = m.l + step * i + step / 2;
-      if (d.signups > 0) {
-        svg.appendChild(el("rect", { x: cx - bw / 2, y: y(d.signups), width: bw, height: y(0) - y(d.signups), rx: 2, fill: "#138085" }));
-        if (bw >= 12) svg.appendChild(el("text", { x: cx, y: y(d.signups) - 5, "text-anchor": "middle", "class": "val" }, String(d.signups)));
-      }
-      if (i % every === 0) svg.appendChild(el("text", { x: cx, y: H - 8, "text-anchor": "middle" }, shortDay(d.day)));
-    });
-
-    if (total === 0) {
-      svg.appendChild(el("text", { x: m.l + iw / 2, y: m.t + ih / 2 + 4, "text-anchor": "middle" }, "No sign-ups in this period yet"));
-    }
-
-    box.replaceChildren(svg);
-    if (days.length) {
-      box.setAttribute("aria-label", "Sign-ups per day from " + day(days[0].day) + " to " + day(days[days.length - 1].day) + ". Total: " + total + ".");
-    }
-    state.width = box.clientWidth;
+    var m = { t: 22, r: 10, b: 26, l: 32 };
+    return {
+      svg: el("svg", { width: W, height: height, viewBox: "0 0 " + W + " " + height, "aria-hidden": "true" }),
+      W: W, H: height, m: m, iw: W - m.l - m.r, ih: height - m.t - m.b
+    };
   }
 
-  function render(data) {
-    var s = data.summary;
-    put("f-since", num(s.since));
-    put("f-verified", num(s.verified_since));
-    put("f-all", num(s.all_time));
-    put("f-last", day(s.last));
+  function yAxis(f, top) {
+    var y = function (v) { return f.m.t + f.ih - (v / top) * f.ih; };
+    [0, top / 2, top].forEach(function (t) {
+      f.svg.appendChild(el("line", { x1: f.m.l, x2: f.W - f.m.r, y1: y(t), y2: y(t), "class": t === 0 ? "base" : "grid" }));
+      f.svg.appendChild(el("text", { x: f.m.l - 8, y: y(t) + 4, "text-anchor": "end" }, String(t)));
+    });
+    return y;
+  }
 
+  function xLabels(f, labels, xOf) {
+    var every = Math.max(1, Math.ceil(labels.length / Math.max(1, Math.floor(f.iw / 58))));
+    labels.forEach(function (label, i) {
+      if (i % every !== 0) return;
+      var x = xOf(i);
+      var anchor = "middle";
+      if (x > f.W - 24) { anchor = "end"; x = f.W - 2; }
+      if (x < 24) { anchor = "start"; x = 2; }
+      f.svg.appendChild(el("text", { x: x, y: f.H - 8, "text-anchor": anchor }, label));
+    });
+  }
+
+  function emptyNote(f, text) {
+    f.svg.appendChild(el("text", { x: f.m.l + f.iw / 2, y: f.m.t + f.ih * 0.25 + 4, "text-anchor": "middle" }, text));
+  }
+
+  function tips(box, svg, zones) {
+    var tip = node("div", "tip");
+    tip.hidden = true;
+    box.appendChild(tip);
+    svg.addEventListener("pointermove", function (e) {
+      var r = svg.getBoundingClientRect();
+      var x = e.clientX - r.left;
+      var hit = null;
+      for (var i = 0; i < zones.length; i++) {
+        if (x >= zones[i].x0 && x < zones[i].x1) { hit = zones[i]; break; }
+      }
+      if (!hit) { tip.hidden = true; return; }
+      tip.textContent = hit.text;
+      tip.hidden = false;
+      var w = tip.offsetWidth;
+      tip.style.left = Math.min(Math.max(0, x - w / 2), r.width - w) + "px";
+      tip.style.top = Math.max(0, e.clientY - r.top - 38) + "px";
+    });
+    svg.addEventListener("pointerleave", function () { tip.hidden = true; });
+  }
+
+  function buckets(days, perDay) {
+    if (days.length <= 45) {
+      return {
+        unit: "day",
+        items: days.map(function (d) { return { label: shortDay(d), tip: fullDay(d), value: perDay[d] || 0 }; })
+      };
+    }
+    var sums = {};
+    var order = [];
+    days.forEach(function (d) {
+      var t = ms(d);
+      var start = iso(t - ((new Date(t).getUTCDay() + 6) % 7) * DAY);
+      if (!(start in sums)) { sums[start] = 0; order.push(start); }
+      sums[start] += perDay[d] || 0;
+    });
+    return {
+      unit: "week",
+      items: order.map(function (s) { return { label: shortDay(s), tip: "Week of " + fullDay(s), value: sums[s] }; })
+    };
+  }
+
+  function drawTime(set) {
+    var box = document.getElementById("c-time");
+    var f = frame(box, 220);
+    var items = set.items;
+    var max = Math.max.apply(null, items.map(function (i) { return i.value; }).concat([0]));
+    var y = yAxis(f, niceTop(max));
+    var step = f.iw / Math.max(1, items.length);
+    var bw = Math.max(1.5, Math.min(48, step * 0.7));
+    var xOf = function (i) { return f.m.l + step * i + step / 2; };
+    var zones = [];
+    var total = 0;
+    items.forEach(function (it, i) {
+      total += it.value;
+      if (it.value > 0) {
+        f.svg.appendChild(el("rect", { x: xOf(i) - bw / 2, y: y(it.value), width: bw, height: y(0) - y(it.value), rx: Math.min(2, bw / 2), "class": "bar" }));
+        if (bw >= 14) f.svg.appendChild(el("text", { x: xOf(i), y: y(it.value) - 5, "text-anchor": "middle", "class": "val" }, String(it.value)));
+      }
+      zones.push({ x0: f.m.l + step * i, x1: f.m.l + step * (i + 1), text: it.tip + ": " + num(it.value) });
+    });
+    xLabels(f, items.map(function (i) { return i.label; }), xOf);
+    if (max === 0) emptyNote(f, "No sign-ups in these dates");
+    box.replaceChildren(f.svg);
+    tips(box, f.svg, zones);
+    box.setAttribute("aria-label", "Sign-ups per " + set.unit + " from " + fullDay(range.from) + " to " + fullDay(range.to) + ". Total: " + total + ".");
+    put("h-time", set.unit === "week" ? "Sign-ups per week" : "Sign-ups per day");
+  }
+
+  function drawTotal(days, perDay) {
+    var box = document.getElementById("c-total");
+    var f = frame(box, 220);
+    var run = 0;
+    var pts = days.map(function (d) { run += perDay[d] || 0; return { day: d, value: run }; });
+    var y = yAxis(f, niceTop(run));
+    var n = pts.length;
+    var xOf = function (i) { return n === 1 ? f.m.l + f.iw / 2 : f.m.l + (f.iw * i) / (n - 1); };
+    xLabels(f, pts.map(function (p) { return shortDay(p.day); }), xOf);
+    if (run === 0) {
+      emptyNote(f, "No sign-ups in these dates");
+    } else {
+      var line = pts.map(function (p, i) { return (i ? "L" : "M") + xOf(i).toFixed(1) + " " + y(p.value).toFixed(1); }).join(" ");
+      f.svg.appendChild(el("path", { d: line + " L" + xOf(n - 1).toFixed(1) + " " + y(0) + " L" + xOf(0).toFixed(1) + " " + y(0) + " Z", "class": "area" }));
+      f.svg.appendChild(el("path", { d: line, "class": "curve" }));
+      f.svg.appendChild(el("circle", { cx: xOf(n - 1), cy: y(run), r: 4, "class": "dot" }));
+      f.svg.appendChild(el("text", { x: xOf(n - 1) - 8, y: y(run) - 8, "text-anchor": "end", "class": "val" }, num(run)));
+    }
+    var zones = pts.map(function (p, i) {
+      return {
+        x0: i === 0 ? 0 : (xOf(i - 1) + xOf(i)) / 2,
+        x1: i === n - 1 ? f.W : (xOf(i) + xOf(i + 1)) / 2,
+        text: fullDay(p.day) + ": " + num(p.value) + " in total"
+      };
+    });
+    box.replaceChildren(f.svg);
+    tips(box, f.svg, zones);
+    box.setAttribute("aria-label", "Running total of sign-ups from " + fullDay(range.from) + " to " + fullDay(range.to) + ". It ends at " + run + ".");
+  }
+
+  function drawSplit(total, verified) {
+    var rest = total - verified;
+    document.getElementById("seg-ver").style.width = total ? (verified / total) * 100 + "%" : "0%";
+    document.getElementById("seg-not").style.width = total ? (rest / total) * 100 + "%" : "0%";
+    put("n-ver", num(verified));
+    put("n-not", num(rest));
+    put("p-ver", share(verified, total));
+    put("p-not", share(rest, total));
+  }
+
+  function drawTitles(perKey) {
+    var list = document.getElementById("c-titles");
     var body = document.getElementById("rows");
+    var max = 0;
+    data.titles.forEach(function (t) { max = Math.max(max, (perKey[t.key] || {}).signups || 0); });
+    list.replaceChildren();
     body.replaceChildren();
     data.titles.forEach(function (t) {
+      var k = perKey[t.key] || { signups: 0, verified: 0, last: null };
+
+      var row = node("li", "bar-row");
+      row.appendChild(node("span", "bar-name", t.title));
+      var track = node("span", "bar-track");
+      var fill = node("span", "bar-fill");
+      fill.style.width = max ? (k.signups / max) * 100 + "%" : "0%";
+      track.appendChild(fill);
+      row.appendChild(track);
+      row.appendChild(node("span", "bar-val", num(k.signups)));
+      list.appendChild(row);
+
       var tr = document.createElement("tr");
-      cell(tr, t.title, "t-name");
-      cell(tr, t.code, "t-code");
-      cell(tr, num(t.all_time), "num", "All time");
-      cell(tr, num(t.verified), "num", "Verified, all time");
-      cell(tr, day(t.last), t.last ? "t-last" : "t-last none", "Last sign-up");
+      [
+        [t.title, "t-name", ""],
+        [t.code, "t-code", ""],
+        [num(k.signups), "num", "Sign-ups"],
+        [num(k.verified), "num", "Verified"],
+        [k.last ? fullDay(k.last) : "None", k.last ? "t-last" : "t-last none", "Last sign-up"]
+      ].forEach(function (c) {
+        var td = node("td", c[1], c[0]);
+        if (c[2]) td.setAttribute("data-label", c[2]);
+        tr.appendChild(td);
+      });
       body.appendChild(tr);
     });
+  }
 
-    var u = String(data.updated || "");
-    put("stamp", u ? "Updated " + day(u) + " at " + u.slice(11, 16) + ", South African time" : "");
+  function presetRange(name) {
+    var min = data.first_day;
+    var max = data.last_day;
+    if (name === "all") return [min, max];
+    if (name === "campaign") return [data.campaign_start > max ? max : data.campaign_start, max];
+    var from = addDays(max, -(Number(name) - 1));
+    return [from < min ? min : from, max];
+  }
 
-    state.days = data.by_day || [];
-    drawChart();
-    if (window.ResizeObserver) {
-      new ResizeObserver(function () {
-        if (document.getElementById("chart").clientWidth !== state.width) drawChart();
-      }).observe(document.getElementById("chart"));
+  function render() {
+    var total = 0;
+    var verified = 0;
+    var perDay = {};
+    var perKey = {};
+    data.daily.forEach(function (r) {
+      if (r.day < range.from || r.day > range.to) return;
+      total += r.signups;
+      verified += r.verified;
+      perDay[r.day] = (perDay[r.day] || 0) + r.signups;
+      var k = perKey[r.key] || (perKey[r.key] = { signups: 0, verified: 0, last: null });
+      k.signups += r.signups;
+      k.verified += r.verified;
+      if (!k.last || r.day > k.last) k.last = r.day;
+    });
+
+    var days = [];
+    for (var t = ms(range.from); t <= ms(range.to); t += DAY) days.push(iso(t));
+
+    put("f-range", num(total));
+    put("f-verified", num(verified));
+    put("range-note", fullDay(range.from) + " to " + fullDay(range.to) + ", " + days.length + (days.length === 1 ? " day" : " days"));
+    presetButtons.forEach(function (b) {
+      var p = presetRange(b.getAttribute("data-preset"));
+      b.setAttribute("aria-pressed", p[0] === range.from && p[1] === range.to ? "true" : "false");
+    });
+
+    drawTime(buckets(days, perDay));
+    drawTotal(days, perDay);
+    drawSplit(total, verified);
+    drawTitles(perKey);
+    lastWidth = document.getElementById("c-time").clientWidth;
+  }
+
+  function setRange(from, to) {
+    range.from = from;
+    range.to = to;
+    fromEl.value = from;
+    toEl.value = to;
+    render();
+  }
+
+  function onDate(e) {
+    var from = fromEl.value;
+    var to = toEl.value;
+    if (!from || !to || !fromEl.validity.valid || !toEl.validity.valid) return;
+    if (from > to) {
+      if (e.target === fromEl) to = from; else from = to;
     }
+    setRange(from, to);
+  }
+
+  function start(json) {
+    data = json;
+    put("f-all", num(data.summary.all_time));
+    put("f-last", data.summary.last ? fullDay(data.summary.last) : "None yet");
+    var u = String(data.updated || "");
+    put("stamp", u ? "Updated " + fullDay(u) + " at " + u.slice(11, 16) + ", South African time" : "");
+
+    [fromEl, toEl].forEach(function (input) {
+      input.min = data.first_day;
+      input.max = data.last_day;
+      input.addEventListener("change", onDate);
+      input.addEventListener("blur", function () { fromEl.value = range.from; toEl.value = range.to; });
+    });
+    presetButtons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var p = presetRange(b.getAttribute("data-preset"));
+        setRange(p[0], p[1]);
+      });
+    });
+    window.addEventListener("resize", function () {
+      if (document.getElementById("c-time").clientWidth !== lastWidth) render();
+    });
+
+    setRange(data.first_day, data.last_day);
   }
 
   function fail() {
@@ -293,7 +618,7 @@ footer p { margin: 0; padding-block: 20px; font-size: 13px; color: var(--soft); 
 
   fetch("data.json?t=" + Date.now(), { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
-    .then(render)
+    .then(start)
     .catch(fail);
 })();
 </script>

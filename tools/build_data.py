@@ -2,7 +2,7 @@ import argparse
 import json
 import re
 import sys
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 
 SAST = timezone(timedelta(hours=2))
 START = "2026-11-19"
@@ -48,15 +48,16 @@ def load_rows(path):
 
 
 def blank(title, code):
-    return {"title": title, "code": code, "since": 0, "all_time": 0, "verified": 0, "last": None}
+    return {"key": code or "OTHER", "title": title, "code": code, "since": 0, "all_time": 0, "verified": 0, "last": None}
 
 
 def build(rows, now):
+    today = now.date().isoformat()
     titles = [blank(t, c) for t, c, _ in TITLES]
     main = blank(*MAIN)
     other = blank(*OTHER)
     summary = {"since": 0, "verified_since": 0, "all_time": 0, "verified_all": 0, "last": None}
-    per_day = {}
+    daily = {}
 
     for r in rows:
         if not isinstance(r, dict):
@@ -66,6 +67,8 @@ def build(rows, now):
         if not STAMP.match(stamp) or not isinstance(n, int) or isinstance(n, bool) or n < 1:
             stop("a row has no valid date or count")
         day = stamp[:10]
+        if day > today:
+            stop("a sign-up has a date after today")
         who = re.sub(r"[^a-z0-9]", "", str(r.get("Referring_Agent") or "").lower())
         ok = r.get("KYC_Status") == "Approved"
 
@@ -77,15 +80,17 @@ def build(rows, now):
         if row is None:
             row = other if "habari" in who else main
 
+        cell = daily.setdefault((day, row["key"]), [0, 0])
+        cell[0] += n
         row["all_time"] += n
         summary["all_time"] += n
         if ok:
+            cell[1] += n
             row["verified"] += n
             summary["verified_all"] += n
         if day >= START:
             row["since"] += n
             summary["since"] += n
-            per_day[day] = per_day.get(day, 0) + n
             if ok:
                 summary["verified_since"] += n
         if row["last"] is None or day > row["last"]:
@@ -94,22 +99,21 @@ def build(rows, now):
             summary["last"] = day
 
     out_titles = titles + [main] + ([other] if other["all_time"] else [])
-
-    by_day = []
-    d = date.fromisoformat(START)
-    while d <= now.date():
-        key = d.isoformat()
-        by_day.append({"day": key, "signups": per_day.get(key, 0)})
-        d += timedelta(days=1)
-    if sum(x["signups"] for x in by_day) != summary["since"]:
-        stop("a sign-up has a date after today")
+    out_daily = [
+        {"day": day, "key": key, "signups": cell[0], "verified": cell[1]}
+        for (day, key), cell in sorted(daily.items())
+    ]
+    if sum(x["signups"] for x in out_daily) != summary["all_time"]:
+        stop("the per-day rows do not add up to the total")
 
     return {
         "updated": now.replace(microsecond=0).isoformat(),
         "campaign_start": START,
+        "first_day": min(x["day"] for x in out_daily),
+        "last_day": today,
         "summary": summary,
         "titles": out_titles,
-        "by_day": by_day,
+        "daily": out_daily,
     }
 
 
@@ -143,5 +147,6 @@ if __name__ == "__main__":
           % (s["since"], s["verified_since"], s["all_time"], s["verified_all"], s["last"]))
     for t in data["titles"]:
         print("  %-28s since %d, all time %d, verified %d" % (t["title"], t["since"], t["all_time"], t["verified"]))
+    print("per-day rows: %d, from %s to %s" % (len(data["daily"]), data["first_day"], data["last_day"]))
     if before is not None and s["all_time"] < before:
         print("NOTE: the all-time total went down from %d to %d" % (before, s["all_time"]))
