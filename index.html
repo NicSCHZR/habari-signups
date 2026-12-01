@@ -103,7 +103,7 @@ footer p { margin: 0; padding-block: 20px; font-size: 13px; color: var(--soft); 
   .titles, .titles tbody { display: block; }
   .titles tr {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2px 12px;
     padding-block: 14px;
     border-bottom: 1px solid var(--line);
@@ -153,7 +153,6 @@ footer p { margin: 0; padding-block: 20px; font-size: 13px; color: var(--soft); 
         <tr>
           <th scope="col">Title</th>
           <th scope="col">Link code</th>
-          <th scope="col" class="num">Since 19 Nov</th>
           <th scope="col" class="num">All time</th>
           <th scope="col" class="num">Verified, all time</th>
           <th scope="col">Last sign-up</th>
@@ -283,7 +282,6 @@ footer p { margin: 0; padding-block: 20px; font-size: 13px; color: var(--soft); 
       var tr = document.createElement("tr");
       cell(tr, t.title, "t-name");
       cell(tr, t.code, "t-code");
-      cell(tr, num(t.since), "num", "Since 19 Nov");
       cell(tr, num(t.all_time), "num", "All time");
       cell(tr, num(t.verified), "num", "Verified, all time");
       cell(tr, day(t.last), t.last ? "t-last" : "t-last none", "Last sign-up");
