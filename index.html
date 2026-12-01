@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Habari campaign sign-ups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root {
+  --ink: #14212A;
+  --teal: #138085;
+  --deep: #123F44;
+  --mist: #F2F6F6;
+  --paper: #FFFFFF;
+  --line: rgb(20 33 42 / .1);
+  --line-strong: rgb(20 33 42 / .2);
+  --soft: rgb(20 33 42 / .68);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.wrap { max-width: 1040px; margin-inline: auto; padding-inline: 20px; }
+.top { background: var(--mist); }
+.top-in {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 24px;
+  padding-block: 14px;
+  font-size: 14px;
+}
+.mark { font-weight: 600; color: var(--deep); }
+.stamp { color: var(--soft); }
+.intro { padding-block: 48px 32px; }
+h1 {
+  margin: 0;
+  font-size: clamp(28px, 4.6vw, 40px);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.lede { margin: 12px 0 0; max-width: 62ch; color: var(--soft); }
+.figs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 32px;
+  margin: 0;
+  padding-block: 24px;
+  border-block: 1px solid var(--line-strong);
+}
+.fig { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; min-width: 0; }
+.fig dt { font-size: 14px; color: var(--soft); }
+.fig dd {
+  margin: 0;
+  font-size: clamp(26px, 3.6vw, 36px);
+  line-height: 1.15;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+section { padding-block: 40px 0; }
+h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.3; font-weight: 600; }
+.note { margin: 12px 0 0; max-width: 70ch; font-size: 14px; color: var(--soft); }
+.titles { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.titles th {
+  padding: 10px 16px 10px 0;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--soft);
+  border-bottom: 1px solid var(--line-strong);
+}
+.titles td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+.titles th.num, .titles td.num { text-align: right; }
+.titles th:last-child, .titles td:last-child { padding-right: 0; }
+.titles .t-name { font-weight: 500; }
+.titles .t-code { font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; font-size: 14px; color: var(--soft); }
+.titles .none { color: var(--soft); }
+.chart { min-height: 200px; }
+.chart svg { display: block; max-width: 100%; }
+.chart text { font-family: inherit; font-size: 12px; fill: rgb(20 33 42 / .68); }
+.chart .val { fill: #14212A; font-weight: 500; }
+.how { margin: 0; padding-left: 1.2em; max-width: 70ch; display: grid; gap: 6px; color: var(--soft); }
+.fail { margin: 16px 0 0; font-weight: 500; }
+footer { margin-top: 56px; background: var(--mist); }
+footer p { margin: 0; padding-block: 20px; font-size: 13px; color: var(--soft); }
+@media (max-width: 760px) {
+  .intro { padding-block: 32px 24px; }
+  .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .titles thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .titles, .titles tbody { display: block; }
+  .titles tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px 12px;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .titles tr:first-child { border-top: 1px solid var(--line-strong); }
+  .titles td { padding: 0; border: 0; }
+  .titles td.num { text-align: left; }
+  .titles .t-name { grid-column: 1 / -1; }
+  .titles .t-code { grid-column: 1 / -1; margin-bottom: 8px; }
+  .titles .t-last { grid-column: 1 / -1; margin-top: 6px; }
+  .titles td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 12px;
+    color: var(--soft);
+  }
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="wrap top-in">
+    <span class="mark">Zeroa and Habari Media</span>
+    <span class="stamp" id="stamp">Loading the latest figures</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="intro">
+    <h1>Habari campaign sign-ups</h1>
+    <p class="lede">Sign-ups from each Habari title link, counted in Zeroa's customer system. The summer campaign figures start on 19 November 2026.</p>
+    <p class="fail" id="fail" hidden>The figures did not load. Refresh the page to try again.</p>
+    <noscript><p class="fail">Turn on JavaScript to see the figures.</p></noscript>
+  </div>
+
+  <dl class="figs" aria-label="Headline figures">
+    <div class="fig"><dt>Sign-ups since 19 Nov 2026</dt><dd id="f-since">–</dd></div>
+    <div class="fig"><dt>Verified since 19 Nov 2026</dt><dd id="f-verified">–</dd></div>
+    <div class="fig"><dt>All Habari sign-ups, all time</dt><dd id="f-all">–</dd></div>
+    <div class="fig"><dt>Last Habari sign-up</dt><dd id="f-last">–</dd></div>
+  </dl>
+
+  <section aria-labelledby="h-title">
+    <h2 id="h-title">By title</h2>
+    <table class="titles">
+      <thead>
+        <tr>
+          <th scope="col">Title</th>
+          <th scope="col">Link code</th>
+          <th scope="col" class="num">Since 19 Nov</th>
+          <th scope="col" class="num">All time</th>
+          <th scope="col" class="num">Verified, all time</th>
+          <th scope="col">Last sign-up</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="note">Each title link is https://www.zeroa.io/promotion?ref= followed by the link code.</p>
+  </section>
+
+  <section aria-labelledby="h-day">
+    <h2 id="h-day">Sign-ups per day since 19 November 2026</h2>
+    <div class="chart" id="chart" role="img" aria-label="Sign-ups per day"></div>
+    <p class="note">All Habari links and codes together.</p>
+  </section>
+
+  <section aria-labelledby="h-how">
+    <h2 id="h-how">How we count</h2>
+    <ul class="how">
+      <li>A sign-up is a new record in Zeroa's customer system that names a Habari link or code as its source.</li>
+      <li>Each title link has its own code. The code connects the sign-up to its title.</li>
+      <li>Verified means that the person completed the identity check and Zeroa approved it.</li>
+      <li>This page shows counts only. It shows no names or contact details.</li>
+      <li>The main Habari code also counts enquiries from the Zeroa Earn web form that name the main Habari account as the referrer.</li>
+      <li>Impressions and clicks come from Habari. They are not on this page.</li>
+      <li>Zeroa updates the figures from its customer system. The time of the last update is at the top of this page.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><p>Chembridge Capital (Pty) Ltd t/a Zeroa, FSCA FSP 36012, CASP authorised.</p></div>
+</footer>
+
+<script>
+(function () {
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var NS = "http://www.w3.org/2000/svg";
+  var state = { days: [], width: 0 };
+
+  function day(iso) {
+    if (!iso) return "None yet";
+    var p = iso.slice(0, 10).split("-");
+    return Number(p[2]) + " " + MONTHS[Number(p[1]) - 1] + " " + p[0];
+  }
+
+  function shortDay(iso) {
+    var p = iso.split("-");
+    return Number(p[2]) + " " + MONTHS[Number(p[1]) - 1];
+  }
+
+  function num(n) {
+    return Number(n || 0).toLocaleString("en-ZA").replace(/ /g, " ");
+  }
+
+  function put(id, text) {
+    document.getElementById(id).textContent = text;
+  }
+
+  function cell(tr, text, cls, label) {
+    var td = document.createElement("td");
+    td.textContent = text;
+    if (cls) td.className = cls;
+    if (label) td.setAttribute("data-label", label);
+    tr.appendChild(td);
+  }
+
+  function el(name, attrs, text) {
+    var node = document.createElementNS(NS, name);
+    Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function drawChart() {
+    var box = document.getElementById("chart");
+    var days = state.days;
+    var W = Math.max(280, box.clientWidth);
+    var H = 200;
+    var m = { t: 18, r: 4, b: 26, l: 26 };
+    var iw = W - m.l - m.r;
+    var ih = H - m.t - m.b;
+    var top = Math.max(4, Math.max.apply(null, days.map(function (d) { return d.signups; })));
+    if (top % 2) top += 1;
+    var step = iw / Math.max(1, days.length);
+    var bw = Math.max(2, step * 0.68);
+    var total = days.reduce(function (s, d) { return s + d.signups; }, 0);
+    var y = function (v) { return m.t + ih - (v / top) * ih; };
+    var svg = el("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, "aria-hidden": "true" });
+
+    [0, top / 2, top].forEach(function (t) {
+      svg.appendChild(el("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), stroke: t === 0 ? "rgb(20 33 42 / .2)" : "rgb(20 33 42 / .1)", "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: m.l - 8, y: y(t) + 4, "text-anchor": "end" }, String(t)));
+    });
+
+    var every = Math.max(1, Math.ceil(days.length / Math.max(1, Math.floor(iw / 58))));
+    days.forEach(function (d, i) {
+      var cx = m.l + step * i + step / 2;
+      if (d.signups > 0) {
+        svg.appendChild(el("rect", { x: cx - bw / 2, y: y(d.signups), width: bw, height: y(0) - y(d.signups), rx: 2, fill: "#138085" }));
+        if (bw >= 12) svg.appendChild(el("text", { x: cx, y: y(d.signups) - 5, "text-anchor": "middle", "class": "val" }, String(d.signups)));
+      }
+      if (i % every === 0) svg.appendChild(el("text", { x: cx, y: H - 8, "text-anchor": "middle" }, shortDay(d.day)));
+    });
+
+    if (total === 0) {
+      svg.appendChild(el("text", { x: m.l + iw / 2, y: m.t + ih / 2 + 4, "text-anchor": "middle" }, "No sign-ups in this period yet"));
+    }
+
+    box.replaceChildren(svg);
+    if (days.length) {
+      box.setAttribute("aria-label", "Sign-ups per day from " + day(days[0].day) + " to " + day(days[days.length - 1].day) + ". Total: " + total + ".");
+    }
+    state.width = box.clientWidth;
+  }
+
+  function render(data) {
+    var s = data.summary;
+    put("f-since", num(s.since));
+    put("f-verified", num(s.verified_since));
+    put("f-all", num(s.all_time));
+    put("f-last", day(s.last));
+
+    var body = document.getElementById("rows");
+    body.replaceChildren();
+    data.titles.forEach(function (t) {
+      var tr = document.createElement("tr");
+      cell(tr, t.title, "t-name");
+      cell(tr, t.code, "t-code");
+      cell(tr, num(t.since), "num", "Since 19 Nov");
+      cell(tr, num(t.all_time), "num", "All time");
+      cell(tr, num(t.verified), "num", "Verified, all time");
+      cell(tr, day(t.last), t.last ? "t-last" : "t-last none", "Last sign-up");
+      body.appendChild(tr);
+    });
+
+    var u = String(data.updated || "");
+    put("stamp", u ? "Updated " + day(u) + " at " + u.slice(11, 16) + ", South African time" : "");
+
+    state.days = data.by_day || [];
+    drawChart();
+    if (window.ResizeObserver) {
+      new ResizeObserver(function () {
+        if (document.getElementById("chart").clientWidth !== state.width) drawChart();
+      }).observe(document.getElementById("chart"));
+    }
+  }
+
+  function fail() {
+    document.getElementById("fail").hidden = false;
+    put("stamp", "");
+  }
+
+  fetch("data.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+    .then(render)
+    .catch(fail);
+})();
+</script>
+</body>
+</html>
